@@ -6,7 +6,7 @@ Without it, the camera is missing on Linux and video calls report "camera not fo
 
 > **Which project should you use?**
 > - **Best picture:** [MarcoGlauser/galaxybook6-ultra-camera](https://github.com/MarcoGlauser/galaxybook6-ultra-camera). It runs the camera through the IPU7 hardware image processor with Samsung's tuning, so it has hardware noise reduction and calibrated colour. On a Book6 Pro it showed about half the colour noise of this driver at the same brightness. It needs Intel's camera software and Samsung's Windows driver files, and currently targets Ubuntu.
-> - **This project:** a lightweight, fully open-source driver. Images are processed in software by libcamera, so it uses less CPU and power, works on any distro with DKMS, and shows up as a normal 1080p camera. The picture is grainier in dim light.
+> - **This project:** a lightweight, fully open-source driver. Images are processed by libcamera on the GPU. It needs no closed-source parts, works on any distro with DKMS, and shows up as a normal 1080p camera. Power use is about the same as the hardware-ISP path. At 1080p, battery draw rose by about 1.1 W with this driver and 0.8 W with the hardware ISP. The picture is grainier in dim light.
 >
 > Use one or the other, not both: they install the same kernel modules.
 
