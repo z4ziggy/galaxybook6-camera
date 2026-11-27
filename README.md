@@ -4,6 +4,12 @@ This project makes the built-in webcam work on the **Samsung Galaxy Book6 and Bo
 
 Without it, the camera is missing on Linux and video calls report "camera not found". The camera is a **SmartSens SC200PC** sensor (ACPI ID `SSLC2000`) on Intel's IPU7 camera hardware, and mainline Linux has no driver for that sensor.
 
+> **Which project should you use?**
+> - **Best picture:** [MarcoGlauser/galaxybook6-ultra-camera](https://github.com/MarcoGlauser/galaxybook6-ultra-camera). It runs the camera through the IPU7 hardware image processor with Samsung's tuning, so it has hardware noise reduction and calibrated colour. On a Book6 Pro it showed about half the colour noise of this driver at the same brightness. It needs Intel's camera software and Samsung's Windows driver files, and currently targets Ubuntu.
+> - **This project:** a lightweight, fully open-source driver. Images are processed in software by libcamera, so it uses less CPU and power, works on any distro with DKMS, and shows up as a normal 1080p camera. The picture is grainier in dim light.
+>
+> Use one or the other, not both: they install the same kernel modules.
+
 The project has two parts:
 
 - **`sc200pc`:** a V4L2 sensor driver. Its register sequence comes from the vendor Windows driver; exposure, gain, black level and frame timing were measured on real hardware.
