@@ -17,7 +17,7 @@ The project has two parts:
   ```
 - A kernel that provides the `intel_ipu7` and `intel_ipu7_isys` modules. The Ubuntu 26.04 kernels have them; check yours with `modinfo intel_ipu7`.
 - Kernel headers for every kernel you boot.
-- libcamera 0.7 or newer, with its PipeWire plugin. `make install` installs these on Debian and Ubuntu.
+- libcamera 0.7 or newer, with its PipeWire plugin. `make install` installs these and DKMS on Debian/Ubuntu (apt) and Fedora (dnf); on other distros install them first.
 - Internet access while building: the `ipu-bridge.c` source matching your kernel is downloaded from kernel.org.
 
 ## Tested on
@@ -33,6 +33,8 @@ cd galaxybook6-camera
 sudo make install
 sudo reboot
 ```
+
+If another package already installs its own `ipu-bridge` or `sc200pc` through DKMS (for example the Book5 webcam fix from [samsung-galaxy-book-linux-fixes](https://github.com/Andycodeman/samsung-galaxy-book-linux-fixes), or one of the related projects below), uninstall it first; `make install` stops if it finds one. Intel's `vision-driver` isn't needed on the Book6.
 
 DKMS rebuilds the modules automatically whenever you install a new kernel. With Secure Boot enabled, DKMS signs the modules with your MOK key; enroll the key when prompted.
 
@@ -71,6 +73,14 @@ This also restores the original `ipu-bridge` module.
 | `Makefile` | `make` fetches and patches `ipu-bridge.c` and builds both modules. `make install` and `make uninstall` also handle DKMS. |
 | `Kbuild`, `dkms.conf` | Kernel module list and DKMS configuration |
 | `libcamera/sc200pc.yaml` | libcamera tuning file (black level 64), installed to `/etc/libcamera/ipa/simple/` |
+
+## Related projects
+
+Other projects for the same sensor:
+
+- [Jabbslad/sc200pc-linux](https://github.com/Jabbslad/sc200pc-linux): a similar software-ISP approach for the Book6 Pro, packaged for Arch (AUR).
+- [Jabbslad/sc200pc-ipu7-psys](https://github.com/Jabbslad/sc200pc-ipu7-psys): uses the IPU7 hardware ISP through Intel's camera HAL.
+- [MarcoGlauser/galaxybook6-ultra-camera](https://github.com/MarcoGlauser/galaxybook6-ultra-camera): Book6 Ultra, using the hardware ISP with Samsung's tuning (Ubuntu 26.04).
 
 ## License
 

@@ -11,8 +11,10 @@ VERSION := $(shell sed -n 's/^PACKAGE_VERSION="\(.*\)"/\1/p' dkms.conf)
 KVER    ?= $(shell uname -r)
 KDIR    ?= /lib/modules/$(KVER)/build
 TUNING  := /etc/libcamera/ipa/simple/sc200pc.yaml
-DEPS    := dkms curl libcamera-tools libcamera-ipa gstreamer1.0-libcamera \
-	   pipewire-libcamera
+APT_DEPS := dkms curl libcamera-tools libcamera-ipa gstreamer1.0-libcamera \
+	    pipewire-libcamera
+DNF_DEPS := dkms curl kernel-devel-$(KVER) libcamera-tools libcamera-ipa \
+	    libcamera-gstreamer pipewire-plugin-libcamera
 
 # Kernels built with clang (e.g. XanMod) need LLVM=1
 CLANG := $(if $(shell grep -s '^CONFIG_CC_IS_CLANG=y' $(KDIR)/.config),LLVM=1)
@@ -44,7 +46,17 @@ ipu-bridge.c:
 
 install:
 	@[ "$$(id -u)" = 0 ] || { echo "Run: sudo make install" >&2; exit 1; }
-	if command -v apt-get >/dev/null; then apt-get install -y $(DEPS); fi
+	@other=$$(grep -lE 'BUILT_MODULE_NAME\[[0-9]+\]="(ipu[-_]bridge|sc200pc)"' \
+		/usr/src/*/dkms.conf 2>/dev/null | grep -v '/$(NAME)-'); \
+	if [ -n "$$other" ] && [ -z "$(FORCE)" ]; then \
+		echo "Another DKMS package also installs ipu-bridge or sc200pc:" >&2; \
+		echo "$$other" | sed 's|^|  |' >&2; \
+		echo "Remove it first (or run: sudo make install FORCE=1)." >&2; \
+		exit 1; \
+	fi
+	if command -v apt-get >/dev/null; then apt-get install -y $(APT_DEPS); \
+	elif command -v dnf >/dev/null; then dnf install -y $(DNF_DEPS); \
+	else echo "Install dkms, kernel headers, libcamera and its PipeWire plugin manually."; fi
 	$(MAKE) uninstall-dkms
 	mkdir -p /usr/src/$(NAME)-$(VERSION)
 	cp dkms.conf Kbuild Makefile sc200pc.c regs.inc /usr/src/$(NAME)-$(VERSION)/
