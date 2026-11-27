@@ -11,6 +11,10 @@ The project has two parts:
 
 ## Requirements
 
+- **The SC200PC sensor.** Some Book6 firmware also lists `OVTI08F4` (OV08F40) entries, but they're disabled placeholders. Check which sensor your laptop has:
+  ```sh
+  cat /sys/bus/acpi/devices/SSLC2000:00/status   # 15 = SC200PC present (supported)
+  ```
 - A kernel that provides the `intel_ipu7` and `intel_ipu7_isys` modules. The Ubuntu 26.04 kernels have them; check yours with `modinfo intel_ipu7`.
 - Kernel headers for every kernel you boot.
 - libcamera 0.7 or newer, with its PipeWire plugin. `make install` installs these on Debian and Ubuntu.
