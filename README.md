@@ -5,7 +5,7 @@ This project makes the built-in webcam work on the **Samsung Galaxy Book6 and Bo
 Without it, the camera is missing on Linux and video calls report "camera not found". The camera is a **SmartSens SC200PC** sensor (ACPI ID `SSLC2000`) on Intel's IPU7 camera hardware, and mainline Linux has no driver for that sensor.
 
 > **Which project should you use?**
-> - **Best picture:** [MarcoGlauser/galaxybook6-ultra-camera](https://github.com/MarcoGlauser/galaxybook6-ultra-camera). It runs the camera through the IPU7 hardware image processor with Samsung's tuning, so it has hardware noise reduction and calibrated colour. On a Book6 Pro it showed about half the colour noise of this driver at the same brightness. It needs Intel's camera software and Samsung's Windows driver files, and currently targets Ubuntu.
+> - **Best picture:** [z4ziggy/galaxybook6-ultra-camera](https://github.com/z4ziggy/galaxybook6-ultra-camera), the maintained fork of Marco Glauser's project, for the Book6 Ultra and Pro. It runs the camera through the IPU7 hardware image processor with Samsung's tuning, so it has hardware noise reduction and calibrated colour. On a Book6 Pro it showed about half the colour noise of this driver at the same brightness. It needs Intel's camera software and Samsung's Windows driver files, and currently targets Ubuntu, with any kernel that has the staging IPU7 driver.
 > - **This project:** a lightweight, fully open-source driver. Images are processed by libcamera on the GPU. It needs no closed-source parts, works on any distro with DKMS, and shows up as a normal 1080p camera. Power use is about the same as the hardware-ISP path. At 1080p, battery draw rose by about 1.1 W with this driver and 0.8 W with the hardware ISP. The picture is grainier in dim light.
 >
 > Use one or the other, not both: they install the same kernel modules.
@@ -86,7 +86,7 @@ Other projects for the same sensor:
 
 - [Jabbslad/sc200pc-linux](https://github.com/Jabbslad/sc200pc-linux): a similar software-ISP approach for the Book6 Pro, packaged for Arch (AUR).
 - [Jabbslad/sc200pc-ipu7-psys](https://github.com/Jabbslad/sc200pc-ipu7-psys): uses the IPU7 hardware ISP through Intel's camera HAL.
-- [MarcoGlauser/galaxybook6-ultra-camera](https://github.com/MarcoGlauser/galaxybook6-ultra-camera): Book6 Ultra, using the hardware ISP with Samsung's tuning (Ubuntu 26.04).
+- [z4ziggy/galaxybook6-ultra-camera](https://github.com/z4ziggy/galaxybook6-ultra-camera): Book6 Ultra and Pro, using the hardware ISP with Samsung's tuning (Ubuntu 26.04). It is the maintained fork of [MarcoGlauser/galaxybook6-ultra-camera](https://github.com/MarcoGlauser/galaxybook6-ultra-camera).
 
 ## License
 
